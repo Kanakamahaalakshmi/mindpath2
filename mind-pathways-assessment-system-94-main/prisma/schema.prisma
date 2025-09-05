@@ -1,0 +1,120 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model CounselingAssessment {
+  id             String   @id @default(uuid())
+  student_name   String
+  roll_number    String
+  status         String
+  created_at     DateTime @default(now())
+  updated_at     DateTime @updatedAt
+  
+  @@index([student_name, roll_number], name: "student_name_roll")
+  @@index([status])
+}
+
+model Student {
+  id           String   @id @default(uuid())
+  roll_number  String   @unique
+  mentor_name  String?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  
+  @@index([mentor_name])
+}
+
+model Mentor {
+  id         String   @id @default(uuid())
+  name       String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Counselor {
+  id         String   @id @default(uuid())
+  name       String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model User {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model Credential {
+  id               String   @id @default(uuid())
+  gmail            String   @unique
+  password         String
+  role             String
+  password_changed Boolean  @default(false)
+  created_at       DateTime @default(now())
+  updated_at       DateTime @updatedAt
+  
+  @@index([role])
+}
+
+model ValidEmail {
+  id         String   @id @default(uuid())
+  email      String   @unique
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model UploadLog {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model AdminPortalData {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model MentorPortalData {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
+
+model PersonalityQuestion {
+  id                String   @id @default(uuid())
+  question_text     String
+  trait_category    String
+  question_order    Int
+  is_reverse_scored Boolean
+  created_at        DateTime @default(now())
+}
+
+model PersonalityResponse {
+  id              String   @id @default(uuid())
+  test_session_id String
+  question_id     String
+  response_value  Int
+  created_at      DateTime @default(now())
+  
+  @@index([test_session_id])
+}
+
+model PersonalityResult {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+}
+
+model Profile {
+  id         String   @id @default(uuid())
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}
